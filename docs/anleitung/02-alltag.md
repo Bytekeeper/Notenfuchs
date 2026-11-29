@@ -22,7 +22,8 @@ tragen Sie den Namen, das Datum (heute ist vorbelegt) und den Faktor ein und kli
 Nach dem Speichern steht der Cursor schon in der neuen Spalte. Tippen Sie die Note ein;
 Enter springt zum nächsten Schüler, Tab zur nächsten Spalte. Jede Zelle speichert sich
 beim Verlassen von selbst. Komma und Punkt gehen beide (2,3). Eine Note mit Tendenz tippen
-Sie als 2- oder 2+: Sie zählt als 2,3 oder 1,7 und bleibt als 2- oder 2+ stehen. Eine
+Sie als 2- oder 2+: Sie zählt als 2,3 oder 1,7 und erscheint so, als 2,3 oder 1,7. Wer lieber
+2- und 2+ sieht, stellt das pro Fach um (siehe „2- oder 2,3?“ bei den Klassenarbeiten). Eine
 geleerte Zelle löscht die Note.
 
 Vertippt? **Strg+Z** (auf dem Mac **⌘+Z**) nimmt die letzte gespeicherte Änderung zurück, auch

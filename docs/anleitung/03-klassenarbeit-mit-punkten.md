@@ -58,8 +58,8 @@ neuen Werte auch dort.
 
 ## 2- oder 2,3?
 
-Ob Noten mit Tendenz als „2-“ oder als „2,3“ erscheinen, stellen Sie pro Fach ein: auf der
-Seite der Klasse bei „Ändern“ neben dem Fach. Eintippen können Sie beides.
+Noten mit Tendenz erscheinen als „2,3“ oder „1,7“. Wer „2-“ und „2+“ sehen möchte, stellt das
+pro Fach um: auf der Seite der Klasse bei „Ändern“ neben dem Fach. Eintippen können Sie beides.
 
 ## Notenspiegel für alle Leistungen
 
