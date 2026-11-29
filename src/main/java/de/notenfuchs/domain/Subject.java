@@ -45,7 +45,7 @@ public class Subject extends PanacheEntity {
 
     /** Display only: "2-" when true, "2,3" when false. Typing "2-" works either way. */
     @Column(name = "tendency_signs", nullable = false)
-    public boolean tendencySigns = true;
+    public boolean tendencySigns = false;
 
     public String formatGrade(BigDecimal value) {
         return gradeScale.format(value, tendencySigns);

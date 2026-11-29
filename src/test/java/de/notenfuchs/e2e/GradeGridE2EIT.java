@@ -143,9 +143,9 @@ class GradeGridE2EIT {
             }
         });
 
-        cell0.fill("2,3");
+        cell0.fill("2-");
         cell0.evaluate("el => el.blur()");
-        assertThat(cell0).hasValue("2-");
+        assertThat(cell0).hasValue("2,3");
         assertThat(page.locator(".average-raw")).hasText("2,3");
         cell0.focus();
         cell0.evaluate("el => el.blur()");

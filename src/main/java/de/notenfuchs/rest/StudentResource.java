@@ -29,12 +29,12 @@ public class StudentResource {
         String subject = currentUser.effectiveSubject();
         if (schoolClassId != null) {
             guard.requireClassAccess(schoolClassId, subject);
-            return Student.list("schoolClass.id = ?1 order by name", schoolClassId);
+            return Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, schoolClassId);
         }
         return Student.list(
                 "(schoolClass.id in (select ct.schoolClass.id from ClassTeacher ct where ct.teacherSubject = ?1)"
                         + " or schoolClass.id in (select st.subject.schoolClass.id from SubjectTeacher st where st.teacherSubject = ?1))"
-                        + " order by name",
+                        + Student.ROSTER_ORDER,
                 subject);
     }
 

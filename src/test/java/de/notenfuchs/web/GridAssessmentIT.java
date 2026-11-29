@@ -107,7 +107,7 @@ class GridAssessmentIT {
     }
 
     @Test
-    void aFachCanShowTendenciesAsNumbers() throws Exception {
+    void aNewFachShowsTendenciesAsNumbersUntilSignsAreTurnedOn() throws Exception {
         String unique = Long.toString(System.nanoTime());
         Long classId = createClass("GA-Klasse5-" + unique);
         Long subjectId = createSubject(classId, "GA-Fach5-" + unique);
@@ -118,10 +118,10 @@ class GridAssessmentIT {
         Long studentId = Student.find("name", "GA-Tendenz-" + unique).<Student>firstResult().id;
         Map<String, String> cell = Map.of("studentId", studentId.toString(), "assessmentId", assessmentId.toString(), "value", "2-");
 
-        assertTrue(http.post("/subjects/" + subjectId + "/grid/cell", cell).body().contains("\"displayValue\":\"2-\""));
-        http.patch("/classes/" + classId + "/subjects/" + subjectId + "/rename", Map.of("tendencySigns", "false"));
         assertTrue(http.post("/subjects/" + subjectId + "/grid/cell", cell).body().contains("\"displayValue\":\"2,3\""));
-        assertTrue(http.get("/subjects/" + subjectId + "/grid").body().contains("value=\"2,3\""));
+        http.patch("/classes/" + classId + "/subjects/" + subjectId + "/rename", Map.of("tendencySigns", "true"));
+        assertTrue(http.post("/subjects/" + subjectId + "/grid/cell", cell).body().contains("\"displayValue\":\"2-\""));
+        assertTrue(http.get("/subjects/" + subjectId + "/grid").body().contains("value=\"2-\""));
     }
 
     @Test

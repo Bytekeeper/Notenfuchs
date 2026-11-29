@@ -43,15 +43,15 @@ class ReportGradeIT {
     private final ObjectMapper json = new ObjectMapper();
 
     @Test
-    void tendencyEntry_countsAsTheStepAndShowsAsTyped() throws Exception {
+    void tendencyEntry_countsAsTheStep() throws Exception {
         Fixture f = fixture();
 
         JsonNode saved = saveCell(f, "2-");
 
-        assertEquals("2-", saved.get("displayValue").asText());
+        assertEquals("2,3", saved.get("displayValue").asText());
         assertEquals("2,3", saved.get("rawAverage").asText());
         assertEquals(0, new BigDecimal("2.3").compareTo(storedGrade(f)));
-        assertTrue(http.get("/subjects/" + f.subjectId() + "/grid").body().contains("value=\"2-\""));
+        assertTrue(http.get("/subjects/" + f.subjectId() + "/grid").body().contains("value=\"2,3\""));
         // 1+ would be 0.7, outside the scale.
         assertEquals(400, cellResponse(f, "1+").statusCode());
     }
@@ -109,7 +109,7 @@ class ReportGradeIT {
 
         assertEquals(0, new BigDecimal("2.3").compareTo(reportGrade(f, ReportGrade.Period.FIRST_HALF)));
         String page = http.get("/subjects/" + f.subjectId() + "/grid/students/" + f.studentId()).body();
-        assertTrue(page.contains("value=\"2-\""), page);
+        assertTrue(page.contains("value=\"2,3\""), page);
     }
 
     @Test

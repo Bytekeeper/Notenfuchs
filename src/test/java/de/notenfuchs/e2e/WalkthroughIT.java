@@ -170,9 +170,9 @@ class WalkthroughIT {
         page.locator("input.grade-input[data-row='3']").evaluate("el => el.blur()");
         page.waitForLoadState(LoadState.NETWORKIDLE);
         assertThat(page.locator("td.grade-cell-absent")).hasCount(1);
-        // (2.3 + 3 + 5) / 3: "2-" counts 2.3, the absent cell doesn't count, and no save's answer may
-        // overwrite a later one.
-        assertThat(page.locator("input.grade-input[data-row='0']")).hasValue("2-");
+        // (2.3 + 3 + 5) / 3: "2-" counts and shows as 2,3, the absent cell doesn't count, and no save's
+        // answer may overwrite a later one.
+        assertThat(page.locator("input.grade-input[data-row='0']")).hasValue("2,3");
         assertThat(page.locator(".assessment-average-raw")).hasText("3,43");
         shotOf("alltag-noten-eintragen", page.locator(".grid-wrapper"));
 
@@ -273,7 +273,7 @@ class WalkthroughIT {
         page.locator("#reportGradeYear").fill("2");
         page.locator(".student-grades").getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Speichern")).click();
-        assertThat(page.locator(".student-averages .report-grade")).hasText(new String[] {"2-", "2"});
+        assertThat(page.locator(".student-averages .report-grade")).hasText(new String[] {"2,3", "2"});
         shotOf("zeugnis-zeugnisnote", page.locator(".student-grades"));
         record();
         clickLink("← zurück zur Notenerfassung");

@@ -90,7 +90,7 @@ public class BehaviorGridResource {
 
     private GridData loadGridData(SchoolClass schoolClass, String currentSubject) {
         List<Subject> subjects = Subject.list("schoolClass.id = ?1 order by name", schoolClass.id);
-        List<Student> students = Student.list("schoolClass.id = ?1 order by name", schoolClass.id);
+        List<Student> students = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, schoolClass.id);
 
         List<BehaviorGrade> classGrades = BehaviorGrade.list("subject.schoolClass.id", schoolClass.id);
         Map<GradeKey, BehaviorGrade> grades = new HashMap<>();
