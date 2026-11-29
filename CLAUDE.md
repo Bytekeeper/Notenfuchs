@@ -69,6 +69,7 @@ GradeScale (min, max, lowerIsBetter, atRiskFrom, tendencyStep) — shared refere
 - **Zeugnisnote** (`ReportGrade`) replaces the computed final grade for display, at-risk and export, but never feeds `GradeService`; the computed grade stays visible, struck through. "Jahr" must be a whole grade; "1. Halbjahr" only exists with a cutoff. The class export's Fach sheets end with "Zeugnisnote" columns (set or computed). It is set on the student page; the grid's ✎ links there with `?zeugnisnote=year|firstHalf` to open the panel with that field focused (no `#anchor` on that link: browsers skip `autofocus` when the URL has one).
 - **Absence mark** (`e`/`u` typed in a cell, alone or next to the grade) never changes a grade and never derives one. A marked cell is not "offen". xlsx keeps grades numeric and writes a mark without grade as its letter.
 - **"Offen"** = empty cell of a Leistung whose date has come (`OpenGrades#isDue`; undated never). Highlighted in the grid; counted on the home page and in the Notenübersicht. No per-column count in the grid footer.
+- **Student order** is per class and the same in every list and export: `Student.ROSTER_ORDER` (`rosterPosition`, null = not yet placed, then by id = entry order). Never sort students by name. Class admins drag rows on the class page (`ClassUiResource#reorderStudents`, which needs every active student once); new and imported students join the end; the school-year copy keeps the order.
 - **Students who left** (`leftOn`): grades kept, shown read-only below the active rows (grids, overview, class page list), excluded from column averages, "offen" counts, at-risk summary, roster export and the school-year copy; cell saves refuse them (400). xlsx lists them last, marked "(ausgetreten)".
 
 ## Access model
@@ -116,6 +117,7 @@ GradeScale (min, max, lowerIsBetter, atRiskFrom, tendencyStep) — shared refere
 | Leistung dialog, "offen" highlight | `GridAssessmentIT`, `GradeGridAssessmentE2EIT` |
 | Absence mark | `GradeAbsenceIT` |
 | Students who left | `StudentLeftIT`, `StudentLeftE2EIT` |
+| Student order | `StudentOrderIT`, `StudentOrderE2EIT` |
 | Student page, "Was braucht …" | `RequiredGradeServiceTest`, `StudentPageIT` |
 | Notenspiegel tab | `GradeDistributionIT`, `WalkthroughIT` |
 | Refused-request message, busy buttons | `RequestFeedbackE2EIT`, `ClassTeacherIT` |

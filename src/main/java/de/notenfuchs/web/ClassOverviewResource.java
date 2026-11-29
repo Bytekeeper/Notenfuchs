@@ -59,7 +59,7 @@ public class ClassOverviewResource {
     public TemplateInstance overview(@PathParam("id") Long id) {
         SchoolClass schoolClass = guard.requireClassAdmin(id, currentUser.effectiveSubject());
         List<Subject> subjects = Subject.list("schoolClass.id = ?1 order by name", id);
-        List<Student> students = Student.list("schoolClass.id = ?1 order by name", id);
+        List<Student> students = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, id);
         List<StudentSubjectAverageResponse> averages = classAveragesResource.averages(id);
 
         Map<Long, Map<Long, StudentSubjectAverageResponse>> bySubjectThenStudent = new HashMap<>();

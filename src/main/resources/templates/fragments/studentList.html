@@ -4,11 +4,17 @@
     {#else}
         <table class="entity-list">
             <thead>
-                <tr><th>Name</th><th></th></tr>
+                <tr>{#if isClassAdmin}<th></th>{/if}<th>Name</th><th></th></tr>
             </thead>
             <tbody>
                 {#for st in students}
-                    <tr>
+                    <tr data-student-id="{st.id}">
+                        {#if isClassAdmin}
+                        <td class="drag-cell">
+                            <button type="button" class="drag-handle" aria-label="{st.name} verschieben" title="Ziehen oder mit den Pfeiltasten verschieben">⠿</button>
+                            <input type="hidden" class="student-order-id" name="studentIds" value="{st.id}">
+                        </td>
+                        {/if}
                         <td><span class="rename-display">{st.name}</span>{#if st.displayName} <span class="row-meta">{st.displayName}</span>{/if}</td>
                         <td>
                             {#if isClassAdmin}
@@ -20,7 +26,7 @@
                     </tr>
                     {#if isClassAdmin}
                     <tr class="edit-row rename-wrap" id="student-edit-{st.id}">
-                        <td colspan="2">
+                        <td colspan="3">
                             <form class="rename-form" hx-patch="/classes/{schoolClass.id}/students/{st.id}/rename" hx-target="#student-list-fragment" hx-swap="outerHTML">
                                 <input type="text" name="name" value="{st.name}" data-original="{st.name}" aria-label="Name" required>
                                 <input type="text" name="displayName" value="{st.displayName ?: ''}" data-original="{st.displayName ?: ''}" aria-label="Kürzel" placeholder="Kürzel">
@@ -37,6 +43,10 @@
                 {/for}
             </tbody>
         </table>
+        {#if isClassAdmin}
+        {! notenfuchs.js fires the event after a drag; the ids go in their new row order. !}
+        <div class="student-order" hx-post="/classes/{schoolClass.id}/students/order" hx-trigger="student-reorder" hx-include="#student-list-fragment .student-order-id" hx-target="#student-list-fragment" hx-swap="outerHTML"></div>
+        {/if}
     {/if}
 
     {#if !leftStudents.isEmpty}

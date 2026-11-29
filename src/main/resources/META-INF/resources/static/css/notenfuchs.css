@@ -760,3 +760,20 @@ html.privacy-on .privacy-toggle {
 
 /* The share below "ausreichend" belongs to the boundary between two grades, so it reads as a divider. */
 .distribution .share { font-size: 0.85em; color: var(--color-text-muted); border-left: 2px solid var(--color-border); border-right: 2px solid var(--color-border); }
+
+/* Student order on the class page: the handle is always visible (no hover on tablets), and
+   touch-action keeps a finger drag from scrolling the page instead. */
+.entity-list td.drag-cell { width: 1%; padding-right: 0; }
+.drag-handle {
+    background: none;
+    border: none;
+    padding: 0.1rem 0.35rem;
+    color: var(--color-text-muted);
+    cursor: grab;
+    touch-action: none;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+.drag-handle:hover { background: var(--color-tonal); color: var(--color-text); }
+tr.dragging td { background: var(--color-tonal); }
+tr.dragging .drag-handle { cursor: grabbing; }

@@ -398,7 +398,7 @@ public class GradeGridResource {
 
     private GridData loadGridData(Subject subject) {
         List<GradeCategory> categories = GradeCategory.list("subject.id", subject.id);
-        List<Student> allStudents = Student.list("schoolClass.id = ?1 order by name", subject.schoolClass.id);
+        List<Student> allStudents = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, subject.schoolClass.id);
         List<Student> students = allStudents.stream().filter(s -> !s.hasLeft()).toList();
         List<Student> leftStudents = allStudents.stream().filter(Student::hasLeft).toList();
 
@@ -452,7 +452,7 @@ public class GradeGridResource {
      */
     private HalfYearGridData loadHalfYearGridData(Subject subject, LocalDate cutoff) {
         List<GradeCategory> categories = GradeCategory.list("subject.id", subject.id);
-        List<Student> allStudents = Student.list("schoolClass.id = ?1 order by name", subject.schoolClass.id);
+        List<Student> allStudents = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, subject.schoolClass.id);
         List<Student> students = allStudents.stream().filter(s -> !s.hasLeft()).toList();
         List<Student> leftStudents = allStudents.stream().filter(Student::hasLeft).toList();
 

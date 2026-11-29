@@ -55,7 +55,7 @@ public class ClassAveragesResource {
         String currentSubject = currentUser.effectiveSubject();
         SchoolClass schoolClass = guard.requireClassAccess(classId, currentSubject);
 
-        List<Student> students = Student.list("schoolClass.id = ?1 order by name", classId);
+        List<Student> students = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, classId);
         List<Subject> subjects = Subject.list("schoolClass.id", classId);
         // A class owner sees every subject's average (the "Klassenlehrer overview"); a
         // collaborator who isn't an owner only sees averages for subjects they actually teach -

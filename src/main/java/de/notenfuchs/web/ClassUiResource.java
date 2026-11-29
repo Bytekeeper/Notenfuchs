@@ -131,7 +131,7 @@ public class ClassUiResource {
         SchoolClass schoolClass = guard.requireClassAccess(id, currentSubject);
         List<Subject> subjects = Subject.list("schoolClass.id", id);
         attachTeacherLabels(subjects);
-        List<Student> students = Student.list("schoolClass.id = ?1 order by name", id);
+        List<Student> students = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, id);
         List<GradeScale> gradeScales = GradeScale.listAll();
         return currentUser.withUser(detailTemplate
                 .data("schoolClass", schoolClass)
@@ -222,7 +222,7 @@ public class ClassUiResource {
         }
 
         // Students who left stay with the old class; the new year starts with those still in it.
-        List<Student> sourceStudents = Student.list("schoolClass.id = ?1 and leftOn is null", id);
+        List<Student> sourceStudents = Student.list("schoolClass.id = ?1 and leftOn is null" + Student.ROSTER_ORDER, id);
         for (Student sourceStudent : sourceStudents) {
             Student studentCopy = new Student();
             studentCopy.schoolClass = copy;
@@ -552,8 +552,32 @@ public class ClassUiResource {
         return studentListResponse(schoolClass);
     }
 
+    /**
+     * Saves the order of the active students as dragged on the class page. The page must send
+     * every active student exactly once, so a list that changed in another tab can't drop anyone.
+     */
+    @POST
+    @Path("/{id}/students/order")
+    @Produces(MediaType.TEXT_HTML)
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    @Transactional
+    public TemplateInstance reorderStudents(@PathParam("id") Long id, @FormParam("studentIds") List<Long> studentIds) {
+        SchoolClass schoolClass = guard.requireClassAdmin(id, currentUser.effectiveSubject());
+        Map<Long, Student> active = new HashMap<>();
+        for (Student student : Student.<Student>list("schoolClass.id = ?1 and leftOn is null", id)) {
+            active.put(student.id, student);
+        }
+        if (studentIds == null || studentIds.size() != active.size() || !active.keySet().equals(new HashSet<>(studentIds))) {
+            throw new BadRequestException("Die Schülerliste hat sich inzwischen geändert. Bitte laden Sie die Seite neu.");
+        }
+        for (int i = 0; i < studentIds.size(); i++) {
+            active.get(studentIds.get(i)).rosterPosition = i;
+        }
+        return studentListResponse(schoolClass);
+    }
+
     private TemplateInstance studentListResponse(SchoolClass schoolClass) {
-        List<Student> students = Student.list("schoolClass.id = ?1 order by name", schoolClass.id);
+        List<Student> students = Student.list("schoolClass.id = ?1" + Student.ROSTER_ORDER, schoolClass.id);
         return studentListFragment.data("schoolClass", schoolClass)
                 .data("students", students.stream().filter(s -> !s.hasLeft()).toList())
                 .data("leftStudents", students.stream().filter(Student::hasLeft).toList())
@@ -570,7 +594,7 @@ public class ClassUiResource {
     @Produces("text/csv; charset=UTF-8")
     public Response exportRoster(@PathParam("id") Long id) {
         SchoolClass schoolClass = guard.requireClassAccess(id, currentUser.effectiveSubject());
-        List<Student> students = Student.list("schoolClass.id = ?1 and leftOn is null order by name", id);
+        List<Student> students = Student.list("schoolClass.id = ?1 and leftOn is null" + Student.ROSTER_ORDER, id);
         List<String> names = students.stream().map(s -> s.name).toList();
         byte[] csv = csvRosterService.format(names);
 

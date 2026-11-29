@@ -925,3 +925,122 @@ document.addEventListener("change", function (ev) {
         }
     });
 })();
+
+/**
+ * Student order on the class page: drag a row by its handle (mouse or finger) or move it with
+ * the arrow keys. Pointer events instead of HTML drag and drop, which tablets don't all support.
+ */
+(function () {
+    "use strict";
+
+    let refocusId = null;
+    let drag = null;
+
+    // Each student row is followed by its edit row; the two always move together.
+    function moveBefore(row, ref) {
+        const edit = row.nextElementSibling && row.nextElementSibling.classList.contains("edit-row")
+            ? row.nextElementSibling : null;
+        row.parentNode.insertBefore(row, ref);
+        if (edit) {
+            row.after(edit);
+        }
+    }
+
+    function studentRows(tbody) {
+        return Array.from(tbody.querySelectorAll(":scope > tr[data-student-id]"));
+    }
+
+    function orderOf(tbody) {
+        return studentRows(tbody).map(function (r) { return r.dataset.studentId; }).join(",");
+    }
+
+    function save(row) {
+        refocusId = row.dataset.studentId;
+        htmx.trigger(row.closest("#student-list-fragment").querySelector(".student-order"), "student-reorder");
+    }
+
+    function busy(row) {
+        return row.closest("#student-list-fragment").querySelector(".student-order.htmx-request") !== null;
+    }
+
+    document.addEventListener("pointerdown", function (ev) {
+        const handle = ev.target.closest(".drag-handle");
+        if (!handle || ev.button !== 0) {
+            return;
+        }
+        const row = handle.closest("tr");
+        if (busy(row)) {
+            return;
+        }
+        ev.preventDefault();
+        handle.setPointerCapture(ev.pointerId);
+        row.classList.add("dragging");
+        drag = { row: row, tbody: row.parentNode, before: orderOf(row.parentNode) };
+    });
+
+    document.addEventListener("pointermove", function (ev) {
+        if (!drag) {
+            return;
+        }
+        const others = studentRows(drag.tbody).filter(function (r) { return r !== drag.row; });
+        const target = others.find(function (r) {
+            const box = r.getBoundingClientRect();
+            return ev.clientY < box.top + box.height / 2;
+        });
+        // Skip moves to where the row already is: each move costs a layout.
+        const next = others.find(function (r) {
+            return drag.row.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING;
+        });
+        if (target !== next) {
+            moveBefore(drag.row, target || null);
+        }
+    });
+
+    function endDrag() {
+        if (!drag) {
+            return;
+        }
+        const done = drag;
+        drag = null;
+        done.row.classList.remove("dragging");
+        if (orderOf(done.tbody) !== done.before) {
+            save(done.row);
+        }
+    }
+
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+
+    document.addEventListener("keydown", function (ev) {
+        const handle = ev.target.closest(".drag-handle");
+        if (!handle || (ev.key !== "ArrowUp" && ev.key !== "ArrowDown")) {
+            return;
+        }
+        ev.preventDefault();
+        const row = handle.closest("tr");
+        if (busy(row)) {
+            return;
+        }
+        const rows = studentRows(row.parentNode);
+        const index = rows.indexOf(row);
+        if (ev.key === "ArrowUp" && index > 0) {
+            moveBefore(row, rows[index - 1]);
+            save(row);
+        } else if (ev.key === "ArrowDown" && index < rows.length - 1) {
+            moveBefore(rows[index + 1], row);
+            save(row);
+        }
+    });
+
+    // The saved list replaces the old one, so the moved handle needs its focus back.
+    document.addEventListener("htmx:afterSettle", function () {
+        if (refocusId === null) {
+            return;
+        }
+        const handle = document.querySelector('tr[data-student-id="' + refocusId + '"] .drag-handle');
+        refocusId = null;
+        if (handle) {
+            handle.focus();
+        }
+    });
+})();

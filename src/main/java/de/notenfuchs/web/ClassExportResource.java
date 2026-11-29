@@ -95,8 +95,8 @@ public class ClassExportResource {
             header.createCell(i + 1).setCellValue(subjects.get(i).name);
         }
         List<Student> students = new ArrayList<>(Student.<Student>list(
-                "schoolClass.id = ?1 and leftOn is null order by name", classId));
-        students.addAll(Student.list("schoolClass.id = ?1 and leftOn is not null order by name", classId));
+                "schoolClass.id = ?1 and leftOn is null" + Student.ROSTER_ORDER, classId));
+        students.addAll(Student.list("schoolClass.id = ?1 and leftOn is not null" + Student.ROSTER_ORDER, classId));
         int rowNum = 1;
         for (Student student : students) {
             Row row = sheet.createRow(rowNum++);

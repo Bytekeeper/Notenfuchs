@@ -14,6 +14,11 @@ ist nur für Tippfehler gedacht.
 
 ![Notentabelle mit einem ausgetretenen Schüler](bilder/unterjaehrig-ausgetreten.png)
 
+## Ein Schüler kommt neu dazu
+
+Tragen Sie ihn auf der Klassenseite unter „+ Schüler hinzufügen“ ein. Er steht zuerst am Ende
+der Liste; ziehen Sie ihn am Griff ⠿ an seinen Platz.
+
 ## Eine Kollegin unterrichtet mit
 
 Im Reiter **„Lehrkräfte“** des Fachs klicken Sie auf **„+ Lehrkraft hinzufügen“**, wählen

@@ -65,6 +65,9 @@ page needs something that isn't here, add it here first, then build it.
   (`.rare-actions`), the rare actions such as "Ausgetreten" and "Löschen". Escape closes it.
   A row with nothing to edit but several actions (a student who left) still gets "Ändern"; its
   edit row holds only the actions and "Schließen".
+- **Reorder:** a list whose order the teacher sets (the class's students) has a drag handle
+  ⠿ at the start of each row, always visible, for class admins only. It drags with mouse or
+  finger and moves with the arrow keys; the new order saves at once.
 - **Button styles:**
   - primary (orange) for the one submit of a form;
   - tonal (`.secondary`, `.row-btn`, `.rename-toggle`) for everything else;

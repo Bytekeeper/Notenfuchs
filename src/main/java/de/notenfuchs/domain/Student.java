@@ -16,6 +16,12 @@ import jakarta.validation.constraints.NotNull;
 @Table(name = "student")
 public class Student extends PanacheEntity {
 
+    /**
+     * The class's student order for every list and export. Students not yet placed by hand come
+     * last by id, so a new or imported student joins the end in the order entered.
+     */
+    public static final String ROSTER_ORDER = " order by rosterPosition nulls last, id";
+
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "school_class_id", nullable = false)
@@ -40,6 +46,10 @@ public class Student extends PanacheEntity {
      */
     @Column(name = "left_on")
     public LocalDate leftOn;
+
+    /** Place in the class list after a reorder; null until then (see {@link #ROSTER_ORDER}). */
+    @Column(name = "roster_position")
+    public Integer rosterPosition;
 
     public boolean hasLeft() {
         return leftOn != null;

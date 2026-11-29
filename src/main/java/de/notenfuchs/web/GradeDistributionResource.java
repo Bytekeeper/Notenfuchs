@@ -70,7 +70,7 @@ public class GradeDistributionResource {
     public TemplateInstance distribution(@PathParam("id") Long id) {
         Subject subject = guard.requireTeachesSubject(id, currentUser.effectiveSubject());
         GradeScale scale = subject.gradeScale;
-        List<Student> students = Student.list("schoolClass.id = ?1 and leftOn is null order by name",
+        List<Student> students = Student.list("schoolClass.id = ?1 and leftOn is null" + Student.ROSTER_ORDER,
                 subject.schoolClass.id);
         List<CategoryColumns> columns = new ArrayList<>();
         List<Assessment> assessments = new ArrayList<>();

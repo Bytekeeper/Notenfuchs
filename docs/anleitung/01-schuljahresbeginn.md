@@ -23,6 +23,11 @@ dieses Formular schon aufgeklappt. Nach jedem **„Hinzufügen“** steht der Cu
 Namensfeld: So tippen Sie eine Liste von Papier mit Name und Enter ab. Statt des echten Namens
 können Sie auch nur ein Kürzel verwenden.
 
+Alle Listen und Exporte zeigen die Schüler in der Reihenfolge, in der Sie sie angelegt oder
+importiert haben. Um einen Schüler zu verschieben, ziehen Sie ihn am Griff ⠿ links neben dem
+Namen an die richtige Stelle. Mit der Tastatur geht es auch: Griff anwählen, dann Pfeil hoch
+oder runter. Die Reihenfolge gilt für alle Fächer der Klasse.
+
 ## Fach anlegen
 
 Unter **„+ Fach anlegen“** geben Sie den Namen des Fachs, die Notenskala und die
